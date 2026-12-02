@@ -44,7 +44,7 @@ const ucitaj = async (tiho = false) => {
   }
 };
 
-// automatsko osvezavanje na 30 sekundi (fz-16)
+// automatsko osvezavanje na 30 sekundi
 let osvezavanje = null;
 onMounted(() => {
   ucitaj();

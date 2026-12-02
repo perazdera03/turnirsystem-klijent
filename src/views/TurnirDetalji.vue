@@ -69,7 +69,7 @@ const fetchAll = async (tiho = false) => {
   }
 };
 
-// automatsko osvezavanje (fz-16): ne dira stranicu dok je otvoren prozor ili forma
+// automatsko osvezavanje: ne dira stranicu dok je otvoren prozor ili forma
 let osvezavanje = null;
 // osvezavanje se preskace ako je tab skriven ili je otvoren prozor ili forma, da se ne prekine unos
 const mozeDaSeOsvezi = () =>
@@ -180,7 +180,7 @@ const sviMeceviGrupeZavrseni = (oznaka) => {
   return meceviGrupe.length > 0 && meceviGrupe.every(m => m.status === 1);
 };
 
-// da li ekipa u tabeli prolazi dalje (fz-10): grupa mora biti zavrsena, a ekipa medju prvih n
+// da li ekipa u tabeli prolazi dalje: grupa mora biti zavrsena, a ekipa medju prvih n
 const prolaziDalje = (grupa, index) => {
   if (!turnir.value) return false;
   return sviMeceviGrupeZavrseni(grupa.oznaka) && index < turnir.value.brojKvalifikovanih;
@@ -250,7 +250,7 @@ const generisiGrupe = async () => {
   }
 };
 
-// rucni raspored ekipa u grupe (fz-06)
+// rucni raspored ekipa u grupe
 // da li je forma za rucni raspored otvorena
 const rucnoOtvoreno = ref(false);
 const rucniRaspored = ref({}); // ekipaid -> oznaka grupe
@@ -385,7 +385,7 @@ const sacuvajRezultat = async () => {
   }
 };
 
-// ---------- prozor za termin (grupni i eliminacioni mecevi, fz-08) ----------
+// ---------- prozor za termin (grupni i eliminacioni mecevi) ----------
 const terminModal = ref(null); // { tip, id, ekipa1, ekipa2, mozeodlozen }
 const terminVrednost = ref("");
 const terminOdlozen = ref(false);
@@ -470,7 +470,7 @@ const naTaster = (e) => {
   }
 };
 
-// zakljucavanje grupne faze (fz-10)
+// zakljucavanje grupne faze
 const zakljuciGrupe = async () => {
   try {
     const res = await axios.post(`/api/Grupe/zakljuci/${id}`);
@@ -503,7 +503,7 @@ const generisiEliminaciju = async () => {
   }
 };
 
-// potvrda kostura (fz-12): ako se termini u prvom kolu preklapaju, server trazi potvrdu
+// potvrda kostura: ako se termini u prvom kolu preklapaju, server trazi potvrdu
 const kosturUpozorenja = ref([]);
 
 // potvrda kostura. ako se termini preklapaju, prvo se prikaze upozorenje, pa admin potvrdi ipak (potvrdjeno = true)
@@ -1087,7 +1087,7 @@ onBeforeUnmount(() => {
                 <span class="ekipa-naziv">{{ k.ekipa2 }}</span>
                 <span class="ekipa-rezultat">{{ k.rezultatEkipa2 !== null ? k.rezultatEkipa2 : '' }}</span>
               </div>
-              <!-- termin i odlaganje (fz-08), obican tekst -->
+              <!-- termin i odlaganje, obican tekst -->
               <div class="mec-termin" v-if="!k.jeBye && (k.datumVreme || k.odlozen)">
                 <span v-if="k.datumVreme">{{ formatTermin(k.datumVreme) }}</span>
                 <span v-if="k.odlozen" class="odlozeno">Odloženo</span>
@@ -1191,7 +1191,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-/* ekipe koje prolaze dalje iz grupe (fz-10) */
+/* ekipe koje prolaze dalje iz grupe */
 .red-prolazi > td {
   background-color: var(--prolazi-bg, #d1e7dd) !important;
   box-shadow: none !important; /* uklanja bootstrap "prugasti" sloj, da svi redovi budu iste zelene */

@@ -24,7 +24,7 @@ const statusNaziv = (status) => {
   return mapa[status] || "?";
 };
 
-// filter po statusu (fz-05): prazna vrednost znaci "svi"
+// filter po statusu: prazna vrednost znaci "svi"
 const filtrirani = computed(() => {
   const lista = statusFilter.value === ""
     ? turniri.value

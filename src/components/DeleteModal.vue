@@ -47,7 +47,7 @@ onBeforeUnmount(() => {
   if (modalInstance) modalInstance.dispose();
 });
 
-//klik na "Obrisi". izvrsava se funkcija roditelja (brisanje), pa se zatvara modal
+//funkcije koje roditelj (stranica) sme da pozove spolja
 defineExpose({ showModal, hideModal });
 </script>
 
